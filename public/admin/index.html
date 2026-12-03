@@ -1,0 +1,1031 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VORTEX | Admin Panel</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080a0f;
+    color: #fff;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: #777;
+}
+
+.login-box {
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 35px;
+    background: #11151e;
+    border: 1px solid #252b38;
+    border-radius: 14px;
+}
+
+h1 {
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #858b99;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    background: #080a0f;
+    border: 1px solid #303746;
+    border-radius: 7px;
+    color: white;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #777;
+}
+
+input {
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    background: #fff;
+    color: #080a0f;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    opacity: .8;
+    transform: translateY(-1px);
+}
+
+.login-box button {
+    width: 100%;
+}
+
+.message {
+    color: #ff6464;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.dashboard {
+    display: none;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.topbar-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.refresh, .logout {
+    background: #252b38;
+    color: white;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat {
+    padding: 25px;
+    background: #11151e;
+    border: 1px solid #252b38;
+    border-radius: 12px;
+    transition: .2s;
+}
+
+.stat:hover {
+    border-color: #555;
+}
+
+.stat p {
+    color: #858b99;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.stat h2 {
+    font-size: 32px;
+}
+
+.orders {
+    background: #11151e;
+    border: 1px solid #252b38;
+    border-radius: 12px;
+    padding: 25px;
+    overflow-x: auto;
+}
+
+.orders-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.orders-header h2 {
+    font-size: 22px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.filters input {
+    margin-bottom: 0;
+}
+
+.filters select {
+    padding: 12px;
+}
+
+.filters button {
+    white-space: nowrap;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th, td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #252b38;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    color: #858b99;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+tbody tr:hover {
+    background: #171c27;
+}
+
+.status-new {
+    color: #facc15;
+    border-color: #facc15;
+}
+
+.status-progress {
+    color: #60a5fa;
+    border-color: #60a5fa;
+}
+
+.status-completed {
+    color: #4ade80;
+    border-color: #4ade80;
+}
+
+.status-select {
+    width: auto;
+    min-width: 120px;
+    padding: 8px;
+    font-size: 12px;
+}
+
+.delete {
+    background: #4a2025;
+    color: white;
+    padding: 8px 12px;
+    margin-left: 5px;
+}
+
+.details-btn {
+    background: #252b38;
+    color: white;
+    padding: 8px 12px;
+}
+
+.export {
+    background: #fff;
+    color: #080a0f;
+}
+
+.empty {
+    text-align: center;
+    color: #858b99;
+    padding: 30px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.85);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #11151e;
+    border: 1px solid #303746;
+    border-radius: 14px;
+    padding: 30px;
+}
+
+.modal-content h2 {
+    margin-bottom: 25px;
+}
+
+.detail-item {
+    padding: 13px 0;
+    border-bottom: 1px solid #252b38;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.detail-item strong {
+    display: block;
+    color: #858b99;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+@media(max-width: 950px) {
+    .filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .container {
+        padding: 25px 12px;
+    }
+
+    .logo {
+        margin-bottom: 30px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .topbar-actions {
+        width: 100%;
+    }
+
+    .topbar-actions button {
+        flex: 1;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat {
+        padding: 18px;
+    }
+
+    .stat h2 {
+        font-size: 26px;
+    }
+
+    .orders {
+        padding: 15px;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .login-box {
+        padding: 25px;
+        margin: 40px auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">VORTEX<span>.</span></div>
+
+    <!-- ВХІД -->
+    <div class="login-box" id="login">
+        <h1>Admin Panel</h1>
+        <p class="subtitle">Система керування VORTEX Studio</p>
+
+        <form id="loginForm">
+            <input
+                type="password"
+                id="password"
+                placeholder="Пароль адміністратора"
+                required
+                autocomplete="current-password"
+            >
+
+            <button type="submit">УВІЙТИ</button>
+        </form>
+
+        <p class="message" id="loginMessage"></p>
+    </div>
+
+    <!-- ПАНЕЛЬ КЕРУВАННЯ -->
+    <div class="dashboard" id="dashboard">
+
+        <div class="topbar">
+            <div>
+                <h1>Панель керування</h1>
+                <p class="subtitle">VORTEX Studio — керування заявками</p>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="refresh" onclick="loadOrders()">
+                    ↻ Оновити
+                </button>
+
+                <button class="logout" onclick="logout()">
+                    Вийти
+                </button>
+            </div>
+        </div>
+
+        <!-- СТАТИСТИКА -->
+        <div class="stats">
+
+            <div class="stat">
+                <p>Усього заявок</p>
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="stat">
+                <p>Нові заявки</p>
+                <h2 id="new">0</h2>
+            </div>
+
+            <div class="stat">
+                <p>Завершені</p>
+                <h2 id="completed">0</h2>
+            </div>
+
+            <div class="stat">
+                <p>У роботі</p>
+              
+<div class="stat">
+    <p>Дохід від завершених проєктів</p>
+    <h2 id="totalRevenue">0 ₴</h2>
+</div>
+
+<div class="stat">
+    <p>Заявки за цей місяць</p>
+    <h2 id="monthlyOrders">0</h2>
+</div>
+  
+                <h2 id="inProgress">0</h2>
+            </div>
+
+        </div>
+
+        <!-- ЗАЯВКИ -->
+        <div class="orders">
+
+            <div class="orders-header">
+                <h2>Заявки клієнтів</h2>
+
+                <button class="export" onclick="exportOrders()">
+                    ↓ Експортувати в Excel
+                </button>
+            </div>
+
+            <!-- ПОШУК І ФІЛЬТРИ -->
+            <div class="filters">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Пошук за клієнтом, ID, бюджетом..."
+                    oninput="filterOrders()"
+                >
+
+                <select id="statusFilter" onchange="filterOrders()">
+                    <option value="">Усі статуси</option>
+                    <option value="Нова">Нова</option>
+                    <option value="У роботі">У роботі</option>
+                    <option value="Завершена">Завершена</option>
+                </select>
+
+                <select id="sourceFilter" onchange="filterOrders()">
+                    <option value="">Усі джерела</option>
+                    <option value="VORTEX Studio">VORTEX Studio</option>
+                </select>
+
+                <select id="dateSort" onchange="filterOrders()">
+                    <option value="newest">Спочатку нові</option>
+                    <option value="oldest">Спочатку старі</option>
+                </select>
+
+                <button class="refresh" onclick="resetFilters()">
+                    Скинути
+                </button>
+
+            </div>
+
+            <!-- ТАБЛИЦЯ -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>Клієнт</th>
+                        <th>Контакт</th>
+                        <th>Проєкт</th>
+                        <th>Дата</th>
+                        <th>Статус</th>
+                        <th>Дія</th>
+                    </tr>
+                </thead>
+
+                <tbody id="ordersList">
+                    <tr>
+                        <td colspan="6" class="empty">
+                            Завантаження заявок...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- МОДАЛЬНЕ ВІКНО -->
+<div class="modal" id="orderModal">
+    <div class="modal-content">
+
+        <h2>Деталі заявки</h2>
+
+        <div id="orderDetails"></div>
+
+        <div class="detail-actions">
+            <button class="logout" onclick="closeOrderModal()">
+                Закрити
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+const login = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+
+let allOrders = [];
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+async function api(url, options = {}) {
+    const response = await fetch(url, {
+        ...options,
+        credentials: "same-origin",
+        headers: {
+            "Content-Type": "application/json",
+            ...options.headers
+        }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "Помилка сервера.");
+    }
+
+    return data;
+}
+
+// АВТОРИЗАЦІЯ
+document.getElementById("loginForm").addEventListener("submit", async e => {
+    e.preventDefault();
+
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("loginMessage");
+
+    try {
+        await api("/api/admin/login", {
+            method: "POST",
+            body: JSON.stringify({ password })
+        });
+
+        document.getElementById("password").value = "";
+        message.textContent = "";
+
+        showDashboard();
+
+    } catch (error) {
+        message.textContent = error.message;
+    }
+});
+
+// ВІДКРИТТЯ ПАНЕЛІ
+function showDashboard() {
+    login.style.display = "none";
+    dashboard.style.display = "block";
+
+    loadOrders();
+}
+
+// ПЕРЕВІРКА АВТОРИЗАЦІЇ
+async function checkAuth() {
+    try {
+        await api("/api/admin/check");
+        showDashboard();
+
+    } catch {
+        login.style.display = "block";
+        dashboard.style.display = "none";
+    }
+}
+
+// ЗАВАНТАЖЕННЯ ЗАЯВОК
+async function loadOrders() {
+    const list = document.getElementById("ordersList");
+
+    try {
+        const data = await api("/api/admin/orders");
+
+        allOrders = Array.isArray(data.orders)
+            ? data.orders
+            : [];
+
+        document.getElementById("total").textContent =
+            allOrders.length;
+
+        document.getElementById("new").textContent =
+            allOrders.filter(o => o.status === "Нова").length;
+
+        document.getElementById("completed").textContent =
+            allOrders.filter(o => o.status === "Завершена").length;
+
+        document.getElementById("inProgress").textContent =
+            allOrders.filter(o => o.status === "У роботі").length;
+
+const currentDate = new Date();
+
+const monthlyOrders = allOrders.filter(order => {
+    if (!order.createdAt) return false;
+
+    const orderDate = new Date(order.createdAt);
+
+    return (
+        orderDate.getMonth() === currentDate.getMonth() &&
+        orderDate.getFullYear() === currentDate.getFullYear()
+    );
+});
+
+document.getElementById("monthlyOrders").textContent =
+    monthlyOrders.length;
+
+const totalRevenue = allOrders
+    .filter(order => order.status === "Завершена")
+    .reduce((sum, order) => {
+        const budget = Number(
+            String(order.clientBudget || "")
+                .replace(/[^\d.,]/g, "")
+                .replace(",", ".")
+        );
+
+        return sum + (Number.isFinite(budget) ? budget : 0);
+    }, 0);
+
+document.getElementById("totalRevenue").textContent =
+    totalRevenue.toLocaleString("uk-UA") + " ₴";
+
+        filterOrders();
+
+    } catch (error) {
+        list.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    ${escapeHTML(error.message)}
+                </td>
+            </tr>
+        `;
+    }
+}
+
+// ПОШУК І ФІЛЬТРАЦІЯ
+function filterOrders() {
+
+    const search = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    const status = document.getElementById("statusFilter").value;
+    const source = document.getElementById("sourceFilter").value;
+    const sortOrder = document.getElementById("dateSort").value;
+
+    const filtered = allOrders.filter(order => {
+
+        const searchableFields = [
+            order.id,
+            order.clientName,
+            order.clientContact,
+            order.projectType,
+            order.car,
+            order.source,
+            order.clientBudget,
+            order.projectDescription
+        ];
+
+        const matchesSearch = searchableFields.some(field =>
+            String(field || "").toLowerCase().includes(search)
+        );
+
+        const matchesStatus =
+            !status || order.status === status;
+
+        const matchesSource =
+            !source || order.source === source;
+
+        return matchesSearch && matchesStatus && matchesSource;
+    });
+
+    // СОРТУВАННЯ ЗА ДАТОЮ
+    filtered.sort((a, b) => {
+
+        const dateA = new Date(a.createdAt || 0).getTime();
+        const dateB = new Date(b.createdAt || 0).getTime();
+
+        return sortOrder === "oldest"
+            ? dateA - dateB
+            : dateB - dateA;
+    });
+
+    renderOrders(filtered);
+}
+
+// КОЛІР СТАТУСУ
+function getStatusClass(status) {
+
+    if (status === "Нова") {
+        return "status-new";
+    }
+
+    if (status === "У роботі") {
+        return "status-progress";
+    }
+
+    if (status === "Завершена") {
+        return "status-completed";
+    }
+
+    return "";
+}
+
+// ВІДОБРАЖЕННЯ ЗАЯВОК
+function renderOrders(orders) {
+
+    const list = document.getElementById("ordersList");
+
+    if (orders.length === 0) {
+        list.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    Заявок не знайдено.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    list.innerHTML = orders.map(order => {
+
+        const id = escapeHTML(order.id);
+
+        const date = order.createdAt
+            ? escapeHTML(new Date(order.createdAt).toLocaleString("uk-UA"))
+            : "Не вказано";
+
+        const project = order.projectType || order.car || order.source || "Не вказано";
+
+        return `
+            <tr>
+
+                <td>${escapeHTML(order.clientName)}</td>
+
+                <td>${escapeHTML(order.clientContact)}</td>
+
+                <td>${escapeHTML(project)}</td>
+
+                <td>${date}</td>
+
+                <td>
+                    <select
+                        class="status-select ${getStatusClass(order.status)}"
+                        onchange="changeStatus('${id}', this.value)"
+                    >
+                        ${["Нова", "У роботі", "Завершена"].map(status => `
+                            <option
+                                value="${status}"
+                                ${order.status === status ? "selected" : ""}
+                            >
+                                ${status}
+                            </option>
+                        `).join("")}
+                    </select>
+                </td>
+
+                <td>
+                    <button
+                        class="details-btn"
+                        onclick="openOrderModal('${id}')"
+                    >
+                        Детальніше
+                    </button>
+
+                    <button
+                        class="delete"
+                        onclick="deleteOrder('${id}')"
+                    >
+                        Видалити
+                    </button>
+                </td>
+
+            </tr>
+        `;
+
+    }).join("");
+}
+
+// ЕКСПОРТ У CSV ДЛЯ EXCEL
+function exportOrders() {
+
+    if (allOrders.length === 0) {
+        alert("Немає заявок для експорту.");
+        return;
+    }
+
+    const headers = [
+        "ID",
+        "Джерело",
+        "Ім'я клієнта",
+        "Контакт",
+        "Тип проєкту",
+        "Автомобіль",
+        "Бюджет",
+        "Опис",
+        "Статус",
+        "Дата створення"
+    ];
+
+    const rows = allOrders.map(order => [
+        order.id,
+        order.source,
+        order.clientName,
+        order.clientContact,
+        order.projectType,
+        order.car,
+        order.clientBudget,
+        order.projectDescription,
+        order.status,
+        order.createdAt
+    ]);
+
+    function escapeCSV(value) {
+        return '"' + String(value ?? "").replace(/"/g, '""') + '"';
+    }
+
+    const csv = [
+        headers,
+        ...rows
+    ].map(row => row.map(escapeCSV).join(";"))
+     .join("\r\n");
+
+    const blob = new Blob(
+        ["\uFEFF" + csv],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "VORTEX_Studio_orders.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// СКИДАННЯ ФІЛЬТРІВ
+function resetFilters() {
+
+    document.getElementById("searchInput").value = "";
+    document.getElementById("statusFilter").value = "";
+    document.getElementById("sourceFilter").value = "";
+    document.getElementById("dateSort").value = "newest";
+
+    filterOrders();
+}
+
+// ДЕТАЛІ ЗАЯВКИ
+function openOrderModal(id) {
+
+    const order = allOrders.find(item =>
+        String(item.id) === String(id)
+    );
+
+    if (!order) return;
+
+    const fields = [
+        ["ID заявки", order.id],
+        ["Джерело", order.source],
+        ["Ім'я клієнта", order.clientName],
+        ["Контакт", order.clientContact],
+        ["Тип проєкту", order.projectType],
+        ["Автомобіль", order.car],
+        ["Бюджет", order.clientBudget],
+        ["Опис проєкту", order.projectDescription],
+        ["Статус", order.status],
+        ["Дата створення", order.createdAt
+            ? new Date(order.createdAt).toLocaleString("uk-UA")
+            : "Не вказано"]
+    ];
+
+    document.getElementById("orderDetails").innerHTML =
+        fields
+        .filter(([label, value]) =>
+            value !== undefined &&
+            value !== null &&
+            value !== ""
+        )
+        .map(([label, value]) => `
+            <div class="detail-item">
+                <strong>${escapeHTML(label)}</strong>
+                ${escapeHTML(value)}
+            </div>
+        `).join("");
+
+    document.getElementById("orderModal").style.display = "flex";
+}
+
+// ЗАКРИТТЯ ВІКНА
+function closeOrderModal() {
+    document.getElementById("orderModal").style.display = "none";
+}
+
+// ЗАКРИТТЯ ПРИ КЛІКУ ПО ФОНУ
+document.getElementById("orderModal").addEventListener("click", e => {
+    if (e.target.id === "orderModal") {
+        closeOrderModal();
+    }
+});
+
+// ЗАКРИТТЯ КЛАВІШЕЮ ESC
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+        closeOrderModal();
+    }
+});
+
+// ЗМІНА СТАТУСУ
+async function changeStatus(id, status) {
+
+    try {
+        await api(`/api/admin/orders/${encodeURIComponent(id)}/status`, {
+            method: "PATCH",
+            body: JSON.stringify({ status })
+        });
+
+        await loadOrders();
+
+    } catch (error) {
+        alert(error.message);
+        await loadOrders();
+    }
+}
+
+// ВИДАЛЕННЯ ЗАЯВКИ
+async function deleteOrder(id) {
+
+    if (!confirm("Точно видалити цю заявку?")) {
+        return;
+    }
+
+    try {
+        await api(`/api/admin/orders/${encodeURIComponent(id)}`, {
+            method: "DELETE"
+        });
+
+        await loadOrders();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+// ВИХІД
+async function logout() {
+
+    try {
+        await api("/api/admin/logout", {
+            method: "POST"
+        });
+
+        dashboard.style.display = "none";
+        login.style.display = "block";
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+// АВТОМАТИЧНЕ ОНОВЛЕННЯ
+setInterval(() => {
+
+    if (dashboard.style.display === "block") {
+        loadOrders();
+    }
+
+}, 30000);
+
+// ЗАПУСК
+checkAuth();
+
+</script>
+
+</body>
+</html>

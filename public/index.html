@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VORTEX Studio — створення сучасних сайтів для бізнесу та особистих проєктів.">
+    <title>VORTEX Studio — Створюємо цифрове майбутнє</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <a href="#" class="logo">VORTEX<span>.</span></a>
+
+        <nav class="navigation" id="navigation">
+            <a href="#home">Головна</a>
+            <a href="#services">Послуги</a>
+            <a href="#about">Про нас</a>
+            <a href="#order">Замовити</a>
+        </nav>
+
+        <a href="#order" class="nav-button">Обговорити проєкт ↗</a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню">
+            ☰
+        </button>
+    </div>
+</header>
+
+<main>
+    <section class="hero" id="home">
+        <div class="hero-glow"></div>
+
+        <div class="container hero-content">
+            <div class="hero-label">
+                <span class="status-dot"></span>
+                DIGITAL WEB STUDIO
+            </div>
+
+            <h1>
+                Створюємо сайти.<br>
+                <span>Формуємо майбутнє.</span>
+            </h1>
+
+            <p>
+                Розробляємо сучасні вебсайти, які допомагають
+                бізнесу розвиватися та виділятися серед конкурентів.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#order" class="primary-button">
+                    Замовити сайт <span>↗</span>
+                </a>
+
+                <a href="#services" class="secondary-button">
+                    Наші послуги
+                </a>
+            </div>
+
+            <div class="hero-bottom">
+                <span>DESIGN</span>
+                <span>DEVELOPMENT</span>
+                <span>CREATIVITY</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="services section" id="services">
+        <div class="container">
+            <div class="section-heading">
+                <span class="eyebrow">ЩО МИ РОБИМО</span>
+                <h2>Наші послуги</h2>
+                <p>Допомагаємо перетворити ідею на готовий цифровий продукт.</p>
+            </div>
+
+            <div class="services-grid">
+
+                <article class="service-card">
+                    <div class="service-number">01</div>
+                    <div class="service-icon">✦</div>
+                    <h3>Лендінги</h3>
+                    <p>Односторінкові сайти для презентації продуктів, послуг та бізнесу.</p>
+                    <a href="#order">Замовити ↗</a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-number">02</div>
+                    <div class="service-icon">◈</div>
+                    <h3>Бізнес-сайти</h3>
+                    <p>Професійні сайти для компаній, підприємців та особистих брендів.</p>
+                    <a href="#order">Замовити ↗</a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-number">03</div>
+                    <div class="service-icon">⌘</div>
+                    <h3>Інтернет-магазини</h3>
+                    <p>Зручні платформи для презентації товарів та онлайн-продажів.</p>
+                    <a href="#order">Замовити ↗</a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="about section" id="about">
+        <div class="container about-content">
+            <div>
+                <span class="eyebrow">VORTEX STUDIO</span>
+                <h2>Твоя ідея.<br><span>Наше рішення.</span></h2>
+            </div>
+
+            <div class="about-description">
+                <p>
+                    VORTEX Studio — команда, орієнтована на створення
+                    сучасних цифрових рішень.
+                </p>
+                <p>
+                    Наша мета — створювати не просто красиві сторінки,
+                    а зручні та функціональні сайти, які вирішують
+                    завдання клієнтів.
+                </p>
+                <a href="#order" class="text-link">Почати співпрацю ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="order section" id="order">
+        <div class="container order-container">
+
+            <div class="section-heading">
+                <span class="eyebrow">LET'S WORK TOGETHER</span>
+                <h2>Маєш ідею?</h2>
+                <p>Розкажи нам про свій проєкт. Ми зв'яжемося з тобою.</p>
+            </div>
+
+            <form id="orderForm" class="order-form">
+
+                <div class="form-group">
+                    <label for="clientName">Твоє ім'я</label>
+                    <input type="text" id="clientName"
+                        placeholder="Як до тебе звертатися?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="clientContact">Telegram або телефон</label>
+                    <input type="text" id="clientContact"
+                        placeholder="@username або +380..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="projectType">Тип сайту</label>
+                    <select id="projectType" required>
+                        <option value="">Обери тип сайту</option>
+                        <option value="Лендінг">Лендінг</option>
+                        <option value="Бізнес-сайт">Бізнес-сайт</option>
+                        <option value="Інтернет-магазин">Інтернет-магазин</option>
+                        <option value="Інше">Інше</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="clientBudget">Бюджет</label>
+                    <select id="clientBudget" required>
+                        <option value="">Орієнтовний бюджет</option>
+                        <option value="До 3000 грн">До 3000 грн</option>
+                        <option value="3000–5000 грн">3000–5000 грн</option>
+                        <option value="5000–10000 грн">5000–10000 грн</option>
+                        <option value="10000+ грн">10000+ грн</option>
+                        <option value="Потрібна консультація">Потрібна консультація</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="projectDescription">Опис проєкту</label>
+                    <textarea id="projectDescription" rows="5"
+                        placeholder="Розкажи, який сайт тобі потрібен..."></textarea>
+                </div>
+
+                <button type="submit" class="primary-button submit-button">
+                    Надіслати заявку ↗
+                </button>
+
+                <p id="formMessage" class="form-message" role="status"></p>
+
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-content">
+        <a href="#" class="logo">VORTEX<span>.</span></a>
+        <p>© 2026 VORTEX Studio. Усі права захищені.</p>
+        <a href="#home">На початок ↑</a>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
