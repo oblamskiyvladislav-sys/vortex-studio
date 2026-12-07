@@ -1,1 +1,633 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VORTEX | Admin Panel</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080b12;
+    color: #fff;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #a855f7;
+}
+
+.logo span {
+    color: white;
+}
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    background: #9333ea;
+    color: white;
+}
+
+.btn:hover {
+    opacity: .85;
+}
+
+.btn-danger {
+    background: #dc2626;
+}
+
+.btn-secondary {
+    background: #252b38;
+}
+
+.login-box {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 30px;
+    background: #111722;
+    border: 1px solid #252b38;
+    border-radius: 15px;
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    background: #080b12;
+    color: white;
+    border: 1px solid #303847;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.login-box button {
+    width: 100%;
+}
+
+#error {
+    color: #f87171;
+    margin-top: 12px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    padding: 22px;
+    border-radius: 12px;
+    background: #111722;
+    border: 1px solid #252b38;
+}
+
+.stat p {
+    color: #9ca3af;
+    margin-bottom: 10px;
+}
+
+.stat h2 {
+    font-size: 30px;
+}
+
+.toolbar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.toolbar input,
+.toolbar select {
+    margin: 0;
+}
+
+.table-box {
+    overflow-x: auto;
+    background: #111722;
+    border: 1px solid #252b38;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #252b38;
+}
+
+th {
+    color: #a855f7;
+    background: #151c28;
+}
+
+td {
+    font-size: 14px;
+}
+
+.status {
+    min-width: 130px;
+    margin: 0;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.actions button {
+    padding: 8px 10px;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: #9ca3af;
+}
+
+#dashboard {
+    display: none;
+}
+
+@media(max-width: 800px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="login" class="login-box">
+    <div class="logo">VORTEX <span>STUDIO</span></div>
+    <h2 style="margin-top:20px">Адмін-панель</h2>
+
+    <form id="loginForm">
+        <input
+            type="password"
+            id="password"
+            placeholder="Пароль адміністратора"
+            required
+        >
+
+        <button class="btn" type="submit">
+            Увійти
+        </button>
+
+        <p id="error"></p>
+    </form>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+
+<header>
+    <div class="logo">VORTEX <span>STUDIO</span></div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-secondary" onclick="loadOrders()">
+            Оновити
+        </button>
+
+        <button class="btn" onclick="exportCSV()">
+            Експорт CSV
+        </button>
+
+        <button class="btn btn-danger" onclick="logout()">
+            Вийти
+        </button>
+    </div>
+</header>
+
+<h1 style="margin-bottom:25px">Панель керування</h1>
+
+<div class="stats">
+    <div class="stat">
+        <p>Усього заявок</p>
+        <h2 id="total">0</h2>
+    </div>
+
+    <div class="stat">
+        <p>Нові</p>
+        <h2 id="newCount">0</h2>
+    </div>
+
+    <div class="stat">
+        <p>У роботі</p>
+        <h2 id="progressCount">0</h2>
+    </div>
+
+    <div class="stat">
+        <p>Завершені</p>
+        <h2 id="completedCount">0</h2>
+    </div>
+</div>
+
+<div class="toolbar">
+    <input
+        type="text"
+        id="search"
+        placeholder="Пошук за ім'ям або телефоном..."
+        oninput="renderOrders()"
+    >
+
+    <select id="statusFilter" onchange="renderOrders()">
+        <option value="all">Усі статуси</option>
+        <option value="Нова">Нова</option>
+        <option value="У роботі">У роботі</option>
+        <option value="Завершена">Завершена</option>
+    </select>
+
+    <select id="sourceFilter" onchange="renderOrders()">
+        <option value="all">Усі джерела</option>
+        <option value="vortex">VORTEX Studio</option>
+    </select>
+</div>
+
+<div class="table-box">
+<table>
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Клієнт</th>
+    <th>Контакт</th>
+    <th>Послуга</th>
+    <th>Бюджет</th>
+    <th>Дата</th>
+    <th>Статус</th>
+    <th>Дії</th>
+</tr>
+</thead>
+
+<tbody id="ordersTable">
+<tr>
+    <td colspan="8" class="empty">Завантаження...</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</div>
+</div>
+
+<script>
+let orders = [];
+
+async function api(url, options = {}) {
+    const response = await fetch(url, {
+        credentials: "same-origin",
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...(options.headers || {})
+        }
+    });
+
+    let data = {};
+
+    try {
+        data = await response.json();
+    } catch {}
+
+    if (!response.ok) {
+        throw new Error(data.message || data.error || "Помилка сервера");
+    }
+
+    return data;
+}
+
+// LOGIN
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const password = document.getElementById("password").value;
+    const error = document.getElementById("error");
+
+    error.textContent = "Перевірка...";
+
+    try {
+        await api("/api/admin/login", {
+            method: "POST",
+            body: JSON.stringify({ password })
+        });
+
+        document.getElementById("login").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+
+        await loadOrders();
+
+    } catch (err) {
+        error.textContent = err.message || "Неправильний пароль";
+    }
+});
+
+// CHECK SESSION
+async function checkSession() {
+    try {
+        await api("/api/admin/check");
+
+        document.getElementById("login").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+
+        await loadOrders();
+
+    } catch {
+        document.getElementById("login").style.display = "block";
+        document.getElementById("dashboard").style.display = "none";
+    }
+}
+
+// LOAD ORDERS
+async function loadOrders() {
+    const table = document.getElementById("ordersTable");
+
+    table.innerHTML = `
+        <tr>
+            <td colspan="8" class="empty">Завантаження заявок...</td>
+        </tr>
+    `;
+
+    try {
+        const data = await api("/api/admin/orders");
+
+        orders = Array.isArray(data.orders) ? data.orders : [];
+
+        updateStats();
+        renderOrders();
+
+    } catch (err) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="8" class="empty">
+                    Помилка завантаження: ${escapeHTML(err.message)}
+                </td>
+            </tr>
+        `;
+    }
+}
+
+// STATISTICS
+function updateStats() {
+    document.getElementById("total").textContent = orders.length;
+
+    document.getElementById("newCount").textContent =
+        orders.filter(o => o.status === "Нова").length;
+
+    document.getElementById("progressCount").textContent =
+        orders.filter(o => o.status === "У роботі").length;
+
+    document.getElementById("completedCount").textContent =
+        orders.filter(o => o.status === "Завершена").length;
+}
+
+// RENDER
+function renderOrders() {
+    const table = document.getElementById("ordersTable");
+
+    const search = document.getElementById("search").value.toLowerCase();
+    const status = document.getElementById("statusFilter").value;
+    const source = document.getElementById("sourceFilter").value;
+
+    const filtered = orders.filter(order => {
+        const name = String(order.clientName || "").toLowerCase();
+        const contact = String(order.clientContact || "").toLowerCase();
+
+        const matchesSearch =
+            name.includes(search) || contact.includes(search);
+
+        const matchesStatus =
+            status === "all" || order.status === status;
+
+        const matchesSource =
+            source === "all" ||
+            !order.source ||
+            String(order.source).toLowerCase().includes("vortex");
+
+        return matchesSearch && matchesStatus && matchesSource;
+    });
+
+    if (!filtered.length) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="8" class="empty">
+                    Заявок не знайдено
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    table.innerHTML = filtered.map(order => `
+        <tr>
+            <td>${escapeHTML(order.id)}</td>
+
+            <td>${escapeHTML(order.clientName || "—")}</td>
+
+            <td>${escapeHTML(order.clientContact || "—")}</td>
+
+            <td>${escapeHTML(order.projectType || "—")}</td>
+
+            <td>${escapeHTML(order.clientBudget || "—")}</td>
+
+            <td>${formatDate(order.createdAt)}</td>
+
+            <td>
+                <select class="status" onchange="changeStatus('${escapeHTML(order.id)}', this.value)">
+                    <option value="Нова" ${order.status === "Нова" ? "selected" : ""}>Нова</option>
+                    <option value="У роботі" ${order.status === "У роботі" ? "selected" : ""}>У роботі</option>
+                    <option value="Завершена" ${order.status === "Завершена" ? "selected" : ""}>Завершена</option>
+                </select>
+            </td>
+
+            <td>
+                <div class="actions">
+                    <button class="btn btn-danger"
+                        onclick="deleteOrder('${escapeHTML(order.id)}')">
+                        Видалити
+                    </button>
+                </div>
+            </td>
+        </tr>
+    `).join("");
+}
+
+// CHANGE STATUS
+async function changeStatus(id, status) {
+    try {
+        await api(`/api/admin/orders/${encodeURIComponent(id)}/status`, {
+            method: "PATCH",
+            body: JSON.stringify({ status })
+        });
+
+        await loadOrders();
+
+    } catch (err) {
+        alert("Не вдалося змінити статус: " + err.message);
+    }
+}
+
+// DELETE
+async function deleteOrder(id) {
+    if (!confirm("Точно видалити цю заявку?")) {
+        return;
+    }
+
+    try {
+        await api(`/api/admin/orders/${encodeURIComponent(id)}`, {
+            method: "DELETE"
+        });
+
+        await loadOrders();
+
+    } catch (err) {
+        alert("Не вдалося видалити заявку: " + err.message);
+    }
+}
+
+// CSV EXPORT
+function exportCSV() {
+    if (!orders.length) {
+        alert("Немає заявок для експорту");
+        return;
+    }
+
+    const headers = [
+        "ID",
+        "Клієнт",
+        "Контакт",
+        "Послуга",
+        "Бюджет",
+        "Опис",
+        "Статус",
+        "Дата"
+    ];
+
+    const rows = orders.map(order => [
+        order.id,
+        order.clientName,
+        order.clientContact,
+        order.projectType,
+        order.clientBudget,
+        order.projectDescription,
+        order.status,
+        order.createdAt
+    ]);
+
+    const csv = "\uFEFF" + [headers, ...rows]
+        .map(row => row.map(value =>
+            '"' + String(value || "").replace(/"/g, '""') + '"'
+        ).join(";"))
+        .join("\r\n");
+
+    const blob = new Blob([csv], {
+        type: "text/csv;charset=utf-8;"
+    });
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "VORTEX_Studio_orders.csv";
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+
+// LOGOUT
+async function logout() {
+    try {
+        await api("/api/admin/logout", {
+            method: "POST",
+            body: JSON.stringify({})
+        });
+    } catch {}
+
+    orders = [];
+
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("login").style.display = "block";
+    document.getElementById("password").value = "";
+    document.getElementById("error").textContent = "";
+}
+
+// HELPERS
+function formatDate(date) {
+    if (!date) return "—";
+
+    const parsed = new Date(date);
+
+    if (isNaN(parsed.getTime())) {
+        return escapeHTML(date);
+    }
+
+    return parsed.toLocaleString("uk-UA");
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[char]));
+}
+
+checkSession();
+</script>
+
+</body>
+</html>
+
